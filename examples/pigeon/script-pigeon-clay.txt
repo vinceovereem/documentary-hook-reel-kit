@@ -1,0 +1,23 @@
+Clay homing pigeon reel: final narration (approved v3)
+
+Voice: ElevenLabs eleven_v4, "Theo - British Documentary Narrator" (British RP), sped up 1.07x.
+Starts 0.2 s into the reel. For TTS the brand was written "Vee-cents".
+
+A homing pigeon can be released hundreds of miles from home... and still find its way back.
+It reads the position of the sun, it senses the Earth's magnetic field, and it remembers every landmark it passed.
+Scientists still argue about how.
+One of the main reasons is that with Vcents you can send payment links on WhatsApp and keep track of who has paid.
+They pay from their banking app and the receipt lands in your chat.
+Vcents on WhatsApp. Try it now for free.
+
+Word starts (seconds, in the prepared voice file; add 0.2 for reel time):
+A 0.00 | homing 0.16 | pigeon 0.40 | can 0.68 | be 0.94 | released 1.06 | hundreds 1.32 | of 1.66 | miles 1.96 |
+from 2.20 | home 2.44 | and 2.74 | still 3.00 | find 3.36 | its 3.62 | way 3.76 | back. 3.92 | It 4.74 | reads 4.82 |
+the 5.04 | position 5.20 | of 5.46 | the 5.66 | sun, 5.82 | it 6.48 | senses 6.62 | the 6.88 | Earth's 7.14 |
+magnetic 7.46 | field, 7.72 | and 8.60 | it 8.88 | remembers 9.04 | every 9.36 | landmark 9.86 | it 10.20 |
+passed. 10.48 | Scientists 11.76 | still 11.76 | argue 12.22 | about 12.56 | how. 12.84 | One 14.28 | of 14.42 |
+the 14.52 | main 14.64 | reasons 14.86 | is 15.20 | that 15.54 | with 15.66 | Vcents 15.88 | you 16.20 | can 16.56 |
+send 16.70 | payment 16.90 | links 17.24 | on 17.46 | WhatsApp 17.66 | and 17.98 | keep 18.40 | track 18.58 |
+of 18.82 | who 18.98 | has 19.14 | paid. 19.30 | They 20.06 | pay 20.18 | from 20.34 | their 20.54 | banking 20.74 |
+app 21.02 | and 21.26 | the 21.56 | receipt 21.64 | lands 21.96 | in 22.30 | your 22.48 | chat. 22.68 |
+Vcents 23.60 | on 23.84 | WhatsApp. 24.14 | Try 25.02 | it 25.14 | now 25.24 | for 25.42 | free. 25.68

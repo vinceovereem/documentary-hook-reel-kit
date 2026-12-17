@@ -1,0 +1,34 @@
+{
+  "_note": "Prompts are RECONSTRUCTED from the finished pigeon stills and clips: the original prompt texts were not saved. They follow the templates in prompts/ and describe what is on screen.",
+  "provider": "elevenlabs",
+  "style_refs": ["../../assets/style/clay-compass.jpg"],
+  "image_model": "gemini-3-pro-image",
+  "aspect_ratio": "9:16",
+  "resolution": "2K",
+  "images": [
+    {"name": "s1", "anchor": true, "refs": ["style"],
+     "prompt": "Handmade claymation scene, vertical. A cute chubby clay homing pigeon with a grey body, iridescent green and purple neck, big round eyes and orange feet stands on the open lid of a small woven clay wicker basket on a green clay hilltop. Behind it a patchwork of clay fields, round clay trees and a pale blue clay sky with soft clay clouds. The pigeon faces the camera, wings slightly open, ready to fly. Stop-motion look with visible fingerprints and clay texture, soft studio light. No text."},
+    {"name": "s2_sun", "refs": ["anchor", "style"],
+     "prompt": "Same handmade claymation stop-motion look and the exact same clay pigeon as the reference. The clay pigeon flies across a pale blue clay sky, looking up at a warm clay sun in the corner. Patchwork clay fields far below. No text."},
+    {"name": "s3_compass", "refs": ["anchor", "style"],
+     "prompt": "Same handmade claymation stop-motion look and the exact same clay pigeon as the reference. Close view of the clay pigeon with glowing soft green rings circling its head like a magnetic field, a tiny clay compass rose on the ground below. No text, no letters on the compass."},
+    {"name": "s4_landmarks", "refs": ["anchor", "style"],
+     "prompt": "Same handmade claymation stop-motion look and the exact same clay pigeon as the reference. The clay pigeon flies over a miniature clay village with little clay houses, a river, a church tower and roads, seen from above at an angle, as if remembering the landmarks. No text."},
+    {"name": "s5_home", "refs": ["anchor", "style"],
+     "prompt": "Same handmade claymation stop-motion look and the exact same clay pigeon as the reference. The clay pigeon lands at the entrance of a small wooden clay pigeon loft on a rooftop, home at last, warm afternoon light. No text."},
+    {"name": "s6_desk", "refs": ["anchor", "style"],
+     "prompt": "Same handmade claymation stop-motion look and the exact same clay pigeon as the reference. Overhead view of a light wooden clay desk: a clay mug of tea top left, a clay potted plant top right, a clay notebook and pencil bottom left. The clay pigeon stands on the desk in the lower middle, looking up at the camera. The centre of the desk is empty. No phone, no text."},
+    {"name": "subject_cutout", "refs": ["anchor"],
+     "prompt": "The exact same clay pigeon as the reference, standing, front three-quarter view, isolated on a plain flat white background, full body, for cutting out. No shadow, no text."}
+  ],
+  "videos": [
+    {"name": "c1", "source": "s1", "prompt": "Stop-motion claymation: the clay pigeon flaps its wings and hops off the basket lid, ready to fly. Gentle camera, no cuts, keep the handmade clay look."},
+    {"name": "c2", "source": "s2_sun", "prompt": "Stop-motion claymation: the clay pigeon glides through the sky and turns its head towards the sun. No cuts."},
+    {"name": "c3", "source": "s3_compass", "prompt": "Stop-motion claymation: the glowing rings pulse softly around the pigeon's head, the pigeon blinks and looks around. No cuts."},
+    {"name": "c4", "source": "s4_landmarks", "prompt": "Stop-motion claymation: the clay pigeon flies over the miniature village, camera follows slowly. No cuts."},
+    {"name": "c5", "source": "s5_home", "prompt": "Stop-motion claymation: the clay pigeon flutters down and lands at the loft entrance, then settles. No cuts."},
+    {"name": "c6", "source": "s6_desk", "prompt": "Locked-off overhead camera, stop-motion claymation: the clay pigeon on the desk looks around and shifts its feet slightly. The desk, mug, plant and notebook stay still. No cuts."}
+  ],
+  "tts_text": "A homing pigeon can be released hundreds of miles from home... and still find its way back. It reads the position of the sun, it senses the Earth's magnetic field, and it remembers every landmark it passed. Scientists still argue about how. One of the main reasons is that with Vee-cents you can send payment links on WhatsApp and keep track of who has paid. They pay from their banking app and the receipt lands in your chat. Vee-cents on WhatsApp. Try it now for free.",
+  "voice": {"name": "Theo - British Documentary Narrator", "voice_id": "AElJWPozA0yQRFqsLcYl", "model_id": "eleven_v4"}
+}

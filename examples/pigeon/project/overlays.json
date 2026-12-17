@@ -1,0 +1,109 @@
+{
+  "duration": 27.6,
+  "end_card_start": 24.9,
+  "vo_words": "vo/words.json",
+  "vo_offset": 0.2,
+  "display_map": [
+    [
+      [
+        "vsense"
+      ],
+      "Vcents"
+    ]
+  ],
+  "caption_max_words": 3,
+  "caption_max_chars": 18,
+  "captions": {
+    "explainer_top": 1330,
+    "bridge_start": 14.3,
+    "bridge_top": 760,
+    "phone_in": 16.3,
+    "product_top": 236
+  },
+  "label": {
+    "text": "The homing pigeon",
+    "sub": "Columba livia domestica",
+    "start": 0.15,
+    "end": 3.6
+  },
+  "chat": {
+    "start": 16.3,
+    "clock": "18:12",
+    "zoom": 1.85,
+    "x": 168,
+    "y": 353,
+    "screen_height": 704,
+    "receipt": "img/receipt-dan.png",
+    "typing": [
+      16.85,
+      17.65
+    ],
+    "presses": [
+      {
+        "id": "invb",
+        "t": 18.3
+      }
+    ],
+    "rows": [
+      {
+        "kind": "out",
+        "t": 16.6,
+        "text": "invoice dan cooper £180 for the fence"
+      },
+      {
+        "kind": "invoice",
+        "t": 17.7,
+        "id": "invb",
+        "first_name": "Dan",
+        "pronoun": "He",
+        "no": "INV-0207",
+        "date": "16 Dec 2026",
+        "due": "23 Dec 2026",
+        "from": [
+          "Tom Riley Carpentry",
+          "London",
+          "N16"
+        ],
+        "to": [
+          "Dan Cooper",
+          "London",
+          "N16"
+        ],
+        "line": "Garden fence repair",
+        "amount": "£180.00"
+      },
+      {
+        "kind": "out",
+        "t": 18.62,
+        "text": "Send to Dan"
+      },
+      {
+        "kind": "in",
+        "t": 19.0,
+        "text": "✅ Invoice sent to Dan."
+      },
+      {
+        "kind": "in",
+        "t": 20.0,
+        "text": "💷 <b>Dan paid £180</b><br>From his banking app, straight into your account."
+      },
+      {
+        "kind": "receipt",
+        "t": 21.55
+      }
+    ]
+  },
+  "end_card": {
+    "headline": "Vcents on WhatsApp.",
+    "cta": "Try it now for free",
+    "url": "v-cents.com",
+    "character": "img/subject_cutout.png",
+    "character_wobble": true
+  },
+  "mix": {
+    "vo": "vo/vo.wav",
+    "vo_offset": 0.2,
+    "swishes": []
+  },
+  "captions_until": 23.5
+}

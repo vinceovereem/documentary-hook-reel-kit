@@ -1,0 +1,10 @@
+{
+  "name": "pigeon-clay",
+  "duration": 27.6,
+  "cover": {
+    "background": "build/bg.mp4",
+    "at": 1.0,
+    "badge": "A short documentary",
+    "title": "How a pigeon <b>never</b> gets lost"
+  }
+}
