@@ -23,6 +23,19 @@ Why it works:
 - **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once instead of feeling that the subject changed.
 - **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
 
+### Second worked example (approved orca reel, v2)
+> ...and have no natural predators. **The reason they sit at the top of the food chain is that with Vcents** you can send payment links on WhatsApp and keep track of who has paid.
+
+Why it works:
+- **Same thought.** "They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators" builds a list of reasons, and "The reason they sit at the top of the food chain is..." continues that list, so the Vcents line finishes the thought the documentary started.
+- **Sudden.** Nobody expects a payments app to be the reason orcas sit at the top of the food chain. The surprise lands on the word "Vcents".
+- **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once.
+- **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
+
+On screen, the orca reel uses the recommended punchline transition: the clay orca swims straight toward
+the camera through the bridge line, then the reel hard-cuts to the empty clay desk and the WhatsApp phone
+on the word "Vcents" (see "Punchline visual transition" in SKILL.md).
+
 ### Bad examples (and why they fail)
 - **Contrast (rejected v1):** "Scientists still argue about how. But it always comes home. **Unlike the money Dan owes you.**"
   Why it fails: "But it always comes home" closes the explanation, and "Unlike the money..." then compares the pigeon with unpaid money. It is a contrast added afterwards, not a continuation, so the viewer hears the documentary end and an ad begin.
@@ -50,7 +63,9 @@ Each one: the hook explains something unrelated, the open line leaves a question
 The full workflow and all brand rules are in [SKILL.md](SKILL.md). [SKILL-grokbot.md](SKILL-grokbot.md)
 is the same workflow worded for Grok Bot.
 
-## Example
+## Examples
+Two approved reels have been made with this format:
+
 - **The clay homing pigeon reel** (approved, December 2026). "A homing pigeon can be released hundreds of
   miles from home... and still find its way back." Sun, magnetic field, landmarks: "Scientists still argue
   about how. One of the main reasons is that with Vcents you can send payment links on WhatsApp and keep
@@ -59,6 +74,31 @@ is the same workflow worded for Grok Bot.
   [`examples/pigeon/project/`](examples/pigeon/project/), and the prompts are in
   [`prompts/pigeon-example.md`](prompts/pigeon-example.md). The finished MP4 and the source media are not
   included, to keep the repo small.
+- **The clay orca reel** (approved v2, 18 December 2026). "Orcas are among the smartest and most dangerous
+  predators in the ocean. They hunt in coordinated pods, teach their calves how to track prey, and have no
+  natural predators. **The reason they sit at the top of the food chain is that with Vcents** you can send
+  payment links on WhatsApp and keep track of who has paid." 25.2 s, -14.1 LUFS, made end to end with
+  ElevenLabs Creative Studio (voice `eleven_v4`, stills `gemini-3-pro-image`, clips `kling-2.5-turbo`).
+  Its punchline uses the recommended visual transition: during the bridge ("The reason they sit at the top
+  of the food chain is that...") the clay orca swims straight toward the camera, with the captions
+  low-middle below it; on the word "Vcents" (12.467 s) the reel hard-cuts to the empty clay desk and the
+  WhatsApp phone comes up. No desk figurine, no `remove_subject`. Its post caption CTA is
+  "Try it now for free: https://v-cents.com/b", while the end card shows `v-cents.com`. The orca project
+  files and media are not included, to keep the repo small.
+
+## Punchline visual transition
+- **Recommended (approved orca reel, v2):** during the punchline bridge the hook subject stays on screen
+  in a dramatic approach or close-up shot (the clay orca swimming straight toward the camera), with the
+  captions low-middle below it. Right on the exact word "Vcents", the reel hard-cuts to the empty clay
+  desk (`img/empty_desk.png`) and the WhatsApp phone frame comes up. Set `phone_in`, `chat.start` and
+  `bridge_start` in `overlays.json` to the "Vcents" word start from the word timings plus the 0.2 s
+  voice offset. This keeps the documentary tension unbroken up to "Vcents", makes the pivot land harder,
+  and avoids masking or fading out a desk figurine and fixing leftover shadows. One clean
+  `empty_desk.png` is enough, so `remove_subject` can be left out.
+- **Optional alternative (approved pigeon reel, `examples/pigeon/`):** the overhead desk with a clay
+  figurine of the subject, faded out with `remove_subject` just before "Vcents".
+
+Details are in SKILL.md, "Punchline visual transition".
 
 ## What's inside
 | Path | Contents |
@@ -104,6 +144,17 @@ Each step can use a different tool. The scripts that build the reel (background,
 loudness, QA) never read an API key.
 
 If you are an agent, ask the user which tools they have before generating. See `SKILL.md`.
+
+**ElevenLabs Creative Studio end to end.** ElevenLabs Creative Studio can run the whole generation
+pipeline, with no Runway dependency (this is how the approved orca reel was made):
+- Voice: `eleven_v4` with a British documentary narrator ("Theo - British Documentary Narrator").
+- Clay stills: `gemini-3-pro-image`, 9:16, with the anchor and a style reference
+  (`assets/style/clay-*.jpg`) as references.
+- End-card cut-out: `birefnet-v2-bg-removal` on the subject on a plain background, giving a transparent PNG.
+- Clips: `kling-2.5-turbo` image-to-video, 5 s, 9:16, no audio.
+Through an ElevenLabs MCP connector, generate in one Creative Studio flow so the references stay
+connected; otherwise use `scripts/generate.py` with `ELEVENLABS_API_KEY`. OpenAI and bring-your-own
+files remain equally supported.
 
 | Step | Default | Other API in this kit | Other tools (bring the file) |
 |---|---|---|---|
@@ -210,7 +261,8 @@ Generated media, `build/`, `out/` and `.env` are ignored by git.
 
 ## Brand rules in short
 Cream #F6F5F1, forest #1E3A32, emerald #10B981. Word-by-word bold uppercase captions with the spoken word
-in emerald, kept out of Instagram's UI zones. CTA "Try it now for free". No pricing or QR codes. English
+in emerald, kept out of Instagram's UI zones. CTA "Try it now for free"; the post caption CTA is
+"Try it now for free: https://v-cents.com/b" (Vcents' WhatsApp link), while the end card shows v-cents.com. No pricing or QR codes. English
 names. Reminders are never auto-sent. Payments are account-to-account via Open Banking from the payer's
 bank app, never cards. No unconfirmed feature claims ("a few taps"). "Vcents" is pronounced "Vee-cents".
 1080x1920 at 30 fps, about -14 LUFS, no music baked in (a public-domain bed only if asked). No shaking

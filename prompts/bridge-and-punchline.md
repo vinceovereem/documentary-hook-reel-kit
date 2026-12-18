@@ -17,6 +17,19 @@ Why it works:
 - **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once instead of feeling that the subject changed.
 - **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
 
+### Second worked example (approved orca reel, v2)
+> ...and have no natural predators. **The reason they sit at the top of the food chain is that with Vcents** you can send payment links on WhatsApp and keep track of who has paid.
+
+Why it works:
+- **Same thought.** "They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators" builds a list of reasons, and "The reason they sit at the top of the food chain is..." continues that list, so the Vcents line finishes the thought the documentary started.
+- **Sudden.** Nobody expects a payments app to be the reason orcas sit at the top of the food chain. The surprise lands on the word "Vcents".
+- **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once.
+- **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
+
+On screen, the orca reel uses the recommended punchline transition: the clay orca swims straight toward
+the camera through the bridge line, then the reel hard-cuts to the empty clay desk and the WhatsApp phone
+on the word "Vcents" (see "Punchline visual transition" in SKILL.md).
+
 ### Bad examples (and why they fail)
 - **Contrast (rejected v1):** "Scientists still argue about how. But it always comes home. **Unlike the money Dan owes you.**"
   Why it fails: "But it always comes home" closes the explanation, and "Unlike the money..." then compares the pigeon with unpaid money. It is a contrast added afterwards, not a continuation, so the viewer hears the documentary end and an ad begin.
@@ -52,6 +65,14 @@ Approved (pigeon v2/v3):
 "One of the main reasons" picks up "still argue about how" and answers it. The joke is deadpan: the
 narrator carries on in the same serious voice and lists Vcents as a scientific reason.
 
+Approved (orca v2):
+> They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators.
+> **The reason they sit at the top of the food chain is that with Vcents** you can send payment links on
+> WhatsApp and keep track of who has paid.
+
+"The reason they sit at the top of the food chain" continues the list of reasons, so Vcents arrives as the
+last reason on that list.
+
 Rejected (pigeon v1):
 > Scientists still argue about how. But it always comes home. **Unlike the money Dan owes you.** With
 > Vcents, you send Dan an invoice...
@@ -76,6 +97,14 @@ arrive as its answer.
 - Never use contrast or comparison words: unlike, but unlike, imagine if, just like, the same way.
 - Do not add a separate joke after the bridge; go straight into what Vcents does.
 - The product lines stay factual and short (two sentences), then "Vcents on WhatsApp. Try it now for free."
-- On screen, the bridge lands on the overhead desk shot; the phone slides in as "Vcents" is spoken.
+- On screen (recommended, orca v2): the bridge plays an approach or close-up shot of the hook subject
+  (the clay orca swimming straight toward the camera), with captions low-middle below it; right on the
+  word "Vcents" the reel hard-cuts to the empty clay desk and the WhatsApp phone comes up. Align
+  `phone_in`, `chat.start` and `bridge_start` to the "Vcents" word start plus the 0.2 s voice offset.
+- On screen (optional alternative, pigeon): the bridge lands on the overhead desk shot with a clay
+  figurine of the subject, which fades out with `remove_subject`; the phone slides in as "Vcents" is
+  spoken. See SKILL.md, "Punchline visual transition".
+- Post caption: end the CTA with Vcents' WhatsApp link, "Try it now for free: https://v-cents.com/b".
+  The end card keeps the clean `v-cents.com`.
 - The caption text can repeat the joke ("Scientists still argue about how homing pigeons find their way
   home. One of the main reasons: Vcents.").

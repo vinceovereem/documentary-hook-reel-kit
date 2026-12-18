@@ -8,8 +8,8 @@ description: >-
 # Vcents documentary-hook reel (claymation)
 
 Make a 25-30 s vertical reel for Instagram Reels, TikTok or YouTube Shorts. It opens like a short,
-deadpan documentary about something unrelated to Vcents (the approved example: how homing pigeons find
-their way home). The explanation then flows **naturally into Vcents as a continuation, not a contrast**,
+deadpan documentary about something unrelated to Vcents (the approved examples: how homing pigeons find
+their way home, and why orcas sit at the top of the food chain). The explanation then flows **naturally into Vcents as a continuation, not a contrast**,
 the Vcents WhatsApp chat plays out on a clay desk, and the reel ends on the punchline's payoff and the
 call to action. Everything is in a handmade clay / claymation look.
 
@@ -29,6 +29,19 @@ Why it works:
 - **Sudden.** Nobody expects a payments app to be one of the reasons a pigeon finds its way home. The surprise lands on the word "Vcents".
 - **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once instead of feeling that the subject changed.
 - **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
+
+### Second worked example (approved orca reel, v2)
+> ...and have no natural predators. **The reason they sit at the top of the food chain is that with Vcents** you can send payment links on WhatsApp and keep track of who has paid.
+
+Why it works:
+- **Same thought.** "They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators" builds a list of reasons, and "The reason they sit at the top of the food chain is..." continues that list, so the Vcents line finishes the thought the documentary started.
+- **Sudden.** Nobody expects a payments app to be the reason orcas sit at the top of the food chain. The surprise lands on the word "Vcents".
+- **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once.
+- **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
+
+On screen, the orca reel uses the recommended punchline transition: the clay orca swims straight toward
+the camera through the bridge line, then the reel hard-cuts to the empty clay desk and the WhatsApp phone
+on the word "Vcents" (see "Punchline visual transition" in SKILL.md).
 
 ### Bad examples (and why they fail)
 - **Contrast (rejected v1):** "Scientists still argue about how. But it always comes home. **Unlike the money Dan owes you.**"
@@ -54,7 +67,8 @@ Each one: the hook explains something unrelated, the open line leaves a question
 - [ ] The narrator stays deadpan, and the hook is unrelated to money.
 - [ ] Brand rules: payments from the payer's banking app (Open Banking), never cards; "a few taps", never an exact number; no pricing or QR codes; CTA "Try it now for free".
 
-Worked example: **the clay homing pigeon reel** (approved; `examples/pigeon/`, `prompts/pigeon-example.md`).
+Worked examples: **the clay homing pigeon reel** (approved; `examples/pigeon/`, `prompts/pigeon-example.md`)
+and **the clay orca reel** (approved v2; bridge line quoted above).
 
 This skill works with any AI coding agent (Claude Code, Cursor, another agent) that can run shell
 commands and read files. Generation is optional and pluggable: ElevenLabs is the default, OpenAI is
@@ -96,6 +110,17 @@ bring-your-own route and do not spend credits.
 | Animated clips | ElevenLabs image-to-video | not called for OpenAI | Runway (Kling 3.0 and Gen-4 Turbo were used for the pigeon clips), Higgsfield, Kling, Pika, Sora, Veo, CapCut. Save `vid/<name>.mp4`. |
 | Voice | ElevenLabs TTS, a British documentary narrator | `--provider openai` (`gpt-4o-mini-tts`) | Any TTS or a recording. Save `vo/take.wav` or `vo/take.mp3`. |
 | Caption timing | local faster-whisper | — | `--words vo/words.json`, or `--even-text` for a rough even split. No API. |
+
+**ElevenLabs Creative Studio end to end.** ElevenLabs Creative Studio can run the whole generation
+pipeline, with no Runway dependency (this is how the approved orca reel was made):
+- Voice: `eleven_v4` with a British documentary narrator ("Theo - British Documentary Narrator").
+- Clay stills: `gemini-3-pro-image`, 9:16, with the anchor and a style reference
+  (`assets/style/clay-*.jpg`) as references.
+- End-card cut-out: `birefnet-v2-bg-removal` on the subject on a plain background, giving a transparent PNG.
+- Clips: `kling-2.5-turbo` image-to-video, 5 s, 9:16, no audio.
+Through an ElevenLabs MCP connector, generate in one Creative Studio flow so the references stay
+connected; otherwise use `scripts/generate.py` with `ELEVENLABS_API_KEY`. OpenAI and bring-your-own
+files remain equally supported.
 
 Copy-paste prompts for any image or video tool are in `prompts/`: `style-block.md` (append to every image
 prompt), `image-prompts-template.md`, `video-prompts-template.md`, `hook-topic-template.md`,
@@ -206,8 +231,12 @@ Templates: `prompts/image-prompts-template.md`, `prompts/style-block.md`.
 - Generate the hook shot first (2 variants if possible) and mark it `"anchor": true`. Every later still
   uses the anchor plus a style reference (`assets/style/clay-*.jpg`) and starts with "Same handmade
   claymation stop-motion look and the exact same <subject> as the reference."
-- Shot list: hook, one shot per reason (2-3), end of explanation, overhead desk for the bridge, the
-  empty desk without the subject, and a cut-out of the subject on a plain background for the end card.
+- Shot list, recommended transition: hook, one shot per reason (2-3), a punchline bridge shot of the
+  subject approaching the camera or in a dramatic close-up, the empty overhead clay desk (no subject, no
+  figurine), and a cut-out of the subject on a plain background for the end card.
+- Shot list, optional pigeon-style transition: replace the approach shot with an overhead desk that has a
+  small clay figurine of the subject on it, and make the matching empty desk and a mask for
+  `remove_subject`.
 - `python scripts/generate.py projects/<name> images` (ElevenLabs), `--provider openai`, or save your own
   stills as `img/<name>.png` and check with `--provider manual`.
 - Check: same subject, same clay look, no text, frame filled, centre of the desk empty.
@@ -217,16 +246,67 @@ Template: `prompts/video-prompts-template.md`.
 - One clip per shot, about 5 s, no audio. Real motion only; never shake a still.
 - ElevenLabs: `python scripts/generate.py projects/<name> videos`. Any other tool (Runway, Higgsfield,
   Kling, ...): make the clips there and save `vid/<name>.mp4`.
-- Keep the overhead desk camera locked off. Check strips of frames for drift and use only the clean part.
+- Approach shot: smooth continuous forward motion toward the camera, the subject keeping its exact shape
+  and face. Check strips of frames for morphing, drift or jitter and use only the clean part.
+- Overhead desk shots (optional pigeon-style transition): keep the camera locked off. Check strips of
+  frames for drift and use only the clean part.
 
 ## 6. Background
-- Describe the edit in `timeline.json` (segments, and `remove_subject` for the product part).
+- Describe the edit in `timeline.json` (segments; `remove_subject` only for the optional
+  pigeon-style figurine fade).
 - `python scripts/build_background.py projects/<name>` writes `build/bg.mp4`.
 - Clips keep their own motion (`"step_fps": 30`); set 12 for a chunkier stop-motion step.
-- **Product part:** the hook subject must be gone from the moment Vcents is first mentioned. In the pigeon
-  reel the desk pigeon fades out over 0.12 s starting just before "Vcents" (16.0 s), replaced inside a mask
-  by the empty clay desk plate. Make the plate by generating the desk without the subject, or by painting
-  the subject and its shadow out of a desk frame. If the subject is not in the bridge shot, omit `remove_subject`.
+- **Product part:** the hook subject must be gone from the moment Vcents is first mentioned.
+  **Recommended (orca v2):** the bridge is an approach shot of the subject, and on the exact word "Vcents"
+  the timeline hard-cuts to the still `empty_desk`; omit `remove_subject`. See "Punchline visual
+  transition" below.
+  **Optional alternative (pigeon):** the desk pigeon fades out over 0.12 s starting just before "Vcents"
+  (16.0 s), replaced inside a mask by the empty clay desk plate (`remove_subject`). Make the plate by
+  generating the desk without the subject, or by painting the subject and its shadow out of a desk frame,
+  and check it for leftover shadows.
+
+## Punchline visual transition (recommended: approach shot, hard cut on "Vcents")
+**Recommended (used in the approved orca reel, v2).** Keep the hook subject on screen through the whole
+punchline bridge in a dramatic approach or close-up shot of the subject itself, for example the clay orca
+swimming straight toward the camera ("The reason they sit at the top of the food chain is that...").
+Then, **right on the exact word "Vcents"**, hard-cut directly to the **empty clay desk**
+(`img/empty_desk.png`) and bring up the WhatsApp phone frame on that same cut.
+
+Why this is better:
+- The documentary tension stays unbroken right up to the word "Vcents", so the comedic pivot lands harder.
+- No desk figurine has to be masked or faded out, and there are no leftover figurine shadows to fix.
+- Only one clean `empty_desk.png` is needed: no desk-with-figurine still, no mask, and
+  `remove_subject` can be omitted from `timeline.json`.
+
+How to set it up:
+- **Find the cut time.** Take the start of the word "Vcents" in the bridge line from the word timings
+  (`build/vo/vo_words.json` or `vo/words.json`) and add the voice offset (0.2 s, because the voice
+  starts 0.2 s into the reel). In the orca reel "Vcents" starts at 12.26 s in the voice file, so the cut
+  is at 12.46 s (12.4667 s, frame 374 at 30 fps). Snap to the nearest frame.
+- **`timeline.json`:** the approach clip runs from the start of the bridge line until the cut; from the
+  cut to the end card the background is the still `empty_desk` (`"type": "still"`). Leave out
+  `remove_subject` (or set it to `null`).
+  ```json
+  {"start": 9.7,     "end": 12.4667, "type": "clip",  "src": "c5_approach", "offset": 0, "note": "bridge: subject swims toward the camera"},
+  {"start": 12.4667, "end": 25.2,    "type": "still", "src": "empty_desk",  "zoom": 1.0, "note": "hard cut on 'Vcents' to the empty clay desk; phone comes up"}
+  ```
+- **`overlays.json`:** set `captions.phone_in`, `chat.start` and `captions.bridge_start` all to
+  the same cut time. With `bridge_start` equal to `phone_in`, the captions skip the middle bridge
+  position and stay at the low-middle explainer position (`explainer_top`, 1330) during the approach
+  shot, below the subject, so they never cover its face. If the subject sits low in the frame, use a
+  top-safe position instead. On the cut the captions move to the product position
+  (`product_top`, 236, above the phone).
+- The phone uses the kit's 0.5 s rise-in, which starts on the cut, so it is fully in about half a second
+  after "Vcents".
+- **Check:** extract frames just before and just after the cut (orca: 11.5, 12.2, 12.5 and 13.0 s). The
+  approach should be clean, and the frame at the cut should show the empty desk with no subject, no
+  figurine and no shadow, with the phone coming up and the captions above it.
+
+**Optional alternative (used in the approved pigeon reel, `examples/pigeon/`): overhead-desk figurine
+fade.** Cut to an overhead clay desk with a small clay figurine of the subject on it at the start of the
+bridge, then fade the figurine out with `remove_subject` (mask plus empty-desk plate) just before
+"Vcents", and slide the phone in as "Vcents" is spoken. This needs the desk-with-figurine shot, a matching
+empty-desk plate and a mask, and the plate must be checked for leftover shadows.
 
 ## 7. Overlays, captions, phone and end card
 - Make the receipt: `python scripts/make_receipt.py <out.png> '<json values>'` (English names, drama-range numbers).
@@ -236,9 +316,13 @@ Template: `prompts/video-prompts-template.md`.
   Use `--only 7.5,18.6` to check single moments.
 - Layout of the approved reel:
   - Documentary label chip top left (x 72, y 250) for the first ~3.5 s: title and Latin name.
-  - Captions: explainer at top 1330 (low-middle); bridge shot (from 14.3 s) at top 760; product part
-    (phone on screen, from 16.3 s) at top 236, above the phone. Captions stop before the end card
-    (`captions_until`).
+  - Captions, recommended transition (orca v2): explainer and approach bridge shot at top 1330
+    (low-middle, below the subject, never over its face); on the cut to the empty desk at "Vcents"
+    (`bridge_start` = `phone_in`) they move to top 236, above the phone.
+  - Captions, optional pigeon-style transition: explainer at top 1330 (low-middle); overhead desk bridge
+    shot (from 14.3 s) at top 760; product part (phone on screen, from 16.3 s) at top 236, above the
+    phone.
+  - Captions stop before the end card (`captions_until`).
   - WhatsApp phone: zoom 1.85, x 168, y 353, so the chat is centred vertically in the frame; "Vcents Pay"
     header. No hook subject on or near the phone.
   - Chat: the tradesperson's request, invoice card with "Payment link included" and a "Send to <name>"
@@ -269,7 +353,7 @@ Template: `prompts/video-prompts-template.md`.
 - [ ] About -14 LUFS, 1080x1920, 30 fps, 25-30 s, no music.
 - [ ] Brand rules: no pricing, QR codes, cards, auto-reminders or exact tap counts. English names.
 - [ ] Deliver: MP4, cover PNG, caption text (hook line that repeats the joke, short body, "Try it now for
-      free: https://v-cents.com", 3-4 hashtags), and notes with credits used and known flaws.
+      free: https://v-cents.com/b" (Vcents' WhatsApp link), 3-4 hashtags), and notes with credits used and known flaws.
 - [ ] **Stop here and get human approval before anything is posted.**
 
 ## Pitfalls

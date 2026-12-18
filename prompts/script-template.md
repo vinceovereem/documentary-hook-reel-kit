@@ -20,6 +20,19 @@ Why it works:
 - **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once instead of feeling that the subject changed.
 - **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
 
+### Second worked example (approved orca reel, v2)
+> ...and have no natural predators. **The reason they sit at the top of the food chain is that with Vcents** you can send payment links on WhatsApp and keep track of who has paid.
+
+Why it works:
+- **Same thought.** "They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators" builds a list of reasons, and "The reason they sit at the top of the food chain is..." continues that list, so the Vcents line finishes the thought the documentary started.
+- **Sudden.** Nobody expects a payments app to be the reason orcas sit at the top of the food chain. The surprise lands on the word "Vcents".
+- **Makes sense straight away.** The grammar is seamless and the narrator stays deadpan, so the viewer gets the joke at once.
+- **No contrast.** There is no "but", "unlike" or "imagine", and no pause that announces an ad.
+
+On screen, the orca reel uses the recommended punchline transition: the clay orca swims straight toward
+the camera through the bridge line, then the reel hard-cuts to the empty clay desk and the WhatsApp phone
+on the word "Vcents" (see "Punchline visual transition" in SKILL.md).
+
 ### Bad examples (and why they fail)
 - **Contrast (rejected v1):** "Scientists still argue about how. But it always comes home. **Unlike the money Dan owes you.**"
   Why it fails: "But it always comes home" closes the explanation, and "Unlike the money..." then compares the pigeon with unpaid money. It is a contrast added afterwards, not a continuation, so the viewer hears the documentary end and an ad begin.
@@ -44,15 +57,19 @@ Each one: the hook explains something unrelated, the open line leaves a question
 - [ ] The narrator stays deadpan, and the hook is unrelated to money.
 - [ ] Brand rules: payments from the payer's banking app (Open Banking), never cards; "a few taps", never an exact number; no pricing or QR codes; CTA "Try it now for free".
 
-| Part | Time (pigeon reel) | Template | Pigeon reel (approved v3) |
-|---|---|---|---|
-| 1. Hook | 0-4.5 s | "<Subject> can <surprising feat>... and <payoff>." | "A homing pigeon can be released hundreds of miles from home... and still find its way back." |
-| 2. Explanation | 4.5-11 s | "<It> <reason 1>. <It> <reason 2>. And <it> <reason 3>." | "It reads the position of the sun, it senses the Earth's magnetic field, and it remembers every landmark it passed." |
-| 3. Open end | 11-13.5 s | "<Experts> still argue about how." / "Nobody knows exactly how." | "Scientists still argue about how." |
-| 4. Bridge (continuation) | 14.3-16 s | "One of the main reasons is that with Vee-cents ..." | "One of the main reasons is that with Vcents you can send payment links on WhatsApp and keep track of who has paid." |
-| 5. Product | 16-23.5 s | What Vcents does, and how the client pays. | "They pay from their banking app and the receipt lands in your chat." |
-| 6. Close | 23.6-26 s | "Vee-cents on WhatsApp. Try it now for free." | "Vcents on WhatsApp. Try it now for free." |
-| End card | 24.9-27.6 s | (no new speech) | logo, "Vcents on WhatsApp.", button, v-cents.com |
+| Part | Time (pigeon reel) | Template | Pigeon reel (approved v3) | Orca reel (approved v2) |
+|---|---|---|---|---|
+| 1. Hook | 0-4.5 s | "<Subject> can <surprising feat>... and <payoff>." | "A homing pigeon can be released hundreds of miles from home... and still find its way back." | "Orcas are among the smartest and most dangerous predators in the ocean." |
+| 2. Explanation | 4.5-11 s | "<It> <reason 1>. <It> <reason 2>. And <it> <reason 3>." | "It reads the position of the sun, it senses the Earth's magnetic field, and it remembers every landmark it passed." | "They hunt in coordinated pods, teach their calves how to track prey, and have no natural predators." |
+| 3. Open end | 11-13.5 s | "<Experts> still argue about how." / "Nobody knows exactly how." | "Scientists still argue about how." | (the explanation ends on "...and have no natural predators.") |
+| 4. Bridge (continuation) | 14.3-16 s | "One of the main reasons is that with Vee-cents ..." | "One of the main reasons is that with Vcents you can send payment links on WhatsApp and keep track of who has paid." | "The reason they sit at the top of the food chain is that with Vcents you can send payment links on WhatsApp and keep track of who has paid." |
+| 5. Product | 16-23.5 s | What Vcents does, and how the client pays. | "They pay from their banking app and the receipt lands in your chat." | "Your client pays from their banking app in a few taps, and the receipt lands straight in your chat." |
+| 6. Close | 23.6-26 s | "Vee-cents on WhatsApp. Try it now for free." | "Vcents on WhatsApp. Try it now for free." | "Vcents on WhatsApp. Try it now for free." |
+| End card | 24.9-27.6 s | (no new speech) | logo, "Vcents on WhatsApp.", button, v-cents.com | logo, "Vcents on WhatsApp.", button, v-cents.com |
+
+On screen, the bridge is best carried by an approach shot of the hook subject, with a hard cut to the
+empty clay desk and the WhatsApp phone on the word "Vcents" (recommended, orca v2). See SKILL.md,
+"Punchline visual transition".
 
 ## Rules for the product lines
 - Payments: the client pays **from their banking app** (account-to-account via Open Banking). Never cards.

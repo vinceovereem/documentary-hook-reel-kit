@@ -21,9 +21,14 @@ after the first, the anchor image.
 - The hook subject is clearly visible and in focus in the first frame.
 - Leave the middle of the frame readable for captions: during the explainer captions sit low-middle
   (around y 1330), so keep that area calm or low-contrast.
-- **Bridge shot:** the overhead desk (or table) shot that carries the turn to Vcents. Keep the centre of
-  the desk empty, because captions sit there (around y 760) and then the phone covers the middle.
-- **Product background:** the same overhead desk, empty. If the hook subject is in the bridge shot, also
-  make (or paint out) a version without it: the subject must not appear while the reel talks about
-  Vcents. See SKILL.md, "Product part".
+- **Bridge shot, recommended (orca v2):** an approach or close-up shot of the hook subject coming toward
+  the camera. Keep the subject in the upper-middle of the frame and the area below it calm, because the
+  captions sit low-middle (around y 1330) and must never cover its face.
+- **Bridge shot, optional alternative (pigeon):** the overhead desk (or table) shot with a clay figurine
+  of the subject. Keep the centre of the desk empty, because captions sit there (around y 760) and then
+  the phone covers the middle.
+- **Product background:** the overhead clay desk, empty, with no subject and no shadow of it. In the
+  recommended transition the reel hard-cuts to it on the word "Vcents". In the pigeon-style transition the
+  figurine is faded out with `remove_subject`, which needs this plate. The subject must not appear while
+  the reel talks about Vcents. See SKILL.md, "Punchline visual transition".
 - Every scene fills the frame edge to edge.
